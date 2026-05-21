@@ -4,163 +4,155 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dribbble Landing Page</title>
-    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
     <link
   href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
   rel="stylesheet"
 />
 <link rel="icon" type="image/x-icon" href="https://cdn-icons-png.flaticon.com/512/124/124037.png">
-
 </head>
-<body>
-    <nav id="nav">
+<body class="m-0 p-0 bg-[#f3f3f3] font-[Arial,Helvetica,sans-serif]">
+    <nav class="h-[100px] px-[60px] flex items-center justify-between border-b border-[#eee] bg-white">
+        <div class="flex items-center gap-[40px]">
+            <img class="h-[35px]" src="https://imgs.search.brave.com/tzqnRkMQpFVWf-c1-1PAf9NfEGmYTLBsnj2I_GlTsz4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9sb2dv/cy13b3JsZC5uZXQv/d3AtY29udGVudC91/cGxvYWRzLzIwMjMv/MDkvRHJpYmJibGUt/TG9nby01MDB4Mjgx/LnBuZw" alt="dribbble logo">
 
-        <div class="nav-left">
-            <img src="https://imgs.search.brave.com/tzqnRkMQpFVWf-c1-1PAf9NfEGmYTLBsnj2I_GlTsz4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9sb2dv/cy13b3JsZC5uZXQv/d3AtY29udGVudC91/cGxvYWRzLzIwMjMv/MDkvRHJpYmJibGUt/TG9nby01MDB4Mjgx/LnBuZw" alt="dribbble logo">
-
-            <div id="links">
-                <p>Explore <i class="ri-arrow-down-s-line"></i></p>
-                <p>Hire a Designer <i class="ri-arrow-down-s-line"></i></p>
-                <p>Find Jobs</p>
-                <p>Blog</p>
+            <div class="flex gap-[30px] text-[16px]">
+                <p class="cursor-pointer">Explore <i class="ri-arrow-down-s-line"></i></p>
+                <p class="cursor-pointer">Hire a Designer <i class="ri-arrow-down-s-line"></i></p>
+                <p class="cursor-pointer">Find Jobs</p>
+                <p class="cursor-pointer">Blog</p>
             </div>
         </div>
 
-        <div class="nav-right">
-            <button class="signup">Sign Up</button>
-            <button class="login">Log in</button>
+        <div class="flex gap-[14px]">
+            <button class="px-[18px] py-[10px] rounded-full bg-transparent">Sign Up</button>
+            <button class="px-[18px] py-[10px] rounded-full bg-black text-white">Log in</button>
         </div>
     </nav>
 
-    
-<div class="hero">
-    <div class="hero-left">
-        <h1 class="heading">
-            Discover The World's <br> Top Designers
-        </h1>
-        <p class="para">
-            Explore work from the most talented and accomplished 
-            <br>designers ready to take on your next project.
-        </p>
+    <div class="w-full h-[65vh] flex items-center justify-between px-[80px] py-[60px] box-border">
+        <div class="w-1/2">
+            <h1 class="text-[72px] leading-[1.05] font-bold">Discover The World's <br> Top Designers</h1>
+            <p class="text-[18px] py-[25px]">Explore work from the most talented and accomplished <br>designers ready to take on your next project.</p>
+        </div>
+
+        <div class="w-[52%] flex justify-center">
+            <section class="p-0 flex justify-center w-full" id="showcase">
+                <div class="video-frame group w-full h-[450px] bg-black rounded-[30px] relative overflow-hidden">
+                    <div class="video-slider w-full h-full relative">
+                        <video class="hero-video absolute inset-0 w-full h-full object-cover rounded-[20px] opacity-100 blur-0 transition-[opacity,filter,transform] duration-[1000ms] ease-in-out group-hover:scale-[1.03]" autoplay muted playsinline data-creator="Damian Skotzke">
+                        <source src="video-1.mp4" type="video/mp4">
+                        </video>
+                        <video class="hero-video absolute inset-0 w-full h-full object-cover rounded-[20px] opacity-0 blur-[8px] transition-[opacity,filter,transform] duration-[1000ms] ease-in-out group-hover:scale-[1.03]" muted playsinline data-creator="Phenomenon Studio">
+                        <source src="video-2.mp4" type="video/mp4">
+                        </video>
+                        
+                        <video class="hero-video absolute inset-0 w-full h-full object-cover rounded-[20px] opacity-0 blur-[8px] transition-[opacity,filter,transform] duration-[1000ms] ease-in-out group-hover:scale-[1.03]" muted playsinline data-creator="Negi Design">
+                        <source src="video-3.mp4" type="video/mp4">
+                        </video>
+                        <video class="hero-video absolute inset-0 w-full h-full object-cover rounded-[20px] opacity-0 blur-[8px] transition-[opacity,filter,transform] duration-[1000ms] ease-in-out group-hover:scale-[1.03]" muted playsinline data-creator="Lea Konasevska">
+                        <source src="video-4.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="creator absolute bottom-5 right-5 bg-white px-4 py-2 rounded-[40px] flex items-center gap-[10px] shadow-[0_5px_20px_rgba(0,0,0,0.25)] font-semibold">
+                        <div class="creator-logo w-[32px] h-[32px] bg-black text-white rounded-full flex items-center justify-center text-[14px]">D</div>
+                        <span>Damian Skotzke</span>
+                    </div>
+
+                    <button class="pause-btn absolute bottom-5 left-1/2 -translate-x-1/2 transform bg-white/20 backdrop-blur-[10px] rounded-full w-12 h-12 flex items-center justify-center text-[20px] text-white transition-colors hover:bg-[rgba(29,26,26,0.35)]" id="pauseBtn">
+                    <i class="ri-pause-line"></i>
+                </button>
+                </div>
+            </section>
+        </div>
+    </div>
+        <div class="search-bar flex items-center justify-center bg-[#f0f0f0] rounded-[50px] px-[20px] py-[10px] w-[600px] mx-[80px] mt-[-50px] gap-[10px]">
+            <input class="flex-1 border-none bg-transparent text-[15px] outline-none text-[#333]" type="text" placeholder="What type of design are you interested in?">
+           <div class="search-divider w-px h-[25px] bg-[#ccc]"></div>
+        <div class="search-type flex items-center gap-1 font-bold text-[15px] cursor-pointer whitespace-nowrap">
+            Shots <i class="ri-arrow-down-s-line"></i>
+        </div>
+        <button class="search-btn bg-[#ea4c89] rounded-full w-[40px] h-[40px] flex items-center justify-center text-white text-[18px] cursor-pointer hover:bg-[#d4407a]">
+            <i class="ri-search-line"></i>
+        </button>
     </div>
 
-    <div class="hero-right">
-        <section id="showcase">
-            <div class="video-frame">
-                <div class="video-slider">
-                    <video class="hero-video active" autoplay muted  playsinline data-creator="Damian Skotzke">
-                    <source src="video-1.mp4" type="video/mp4">
-                    </video>
-                    <video class="hero-video" muted  playsinline data-creator="Phenomenon Studio">
-                    <source src="video-2.mp4" type="video/mp4">
-                    </video>
-                    
-                    <video class="hero-video" muted  playsinline data-creator="Negi Design">
-                    <source src="video-3.mp4" type="video/mp4">
-                    </video>
-                    <video class="hero-video" muted  playsinline data-creator="Lea Konasevska">
-                    <source src="video-4.mp4" type="video/mp4">
-                    </video>
-                </div>
-                <div class="creator">
-                    <div class="creator-logo">D</div>
-                    <span>Damian Skotzke</span>
-                </div>
+    <div id="search" class="px-[80px] py-[10px]">
+        <span><p class="m-0 text-[14px] text-[#666]">trending searches</p></span>
+        </div>
 
-                <button class="pause-btn" id="pauseBtn">
-                <i class="ri-pause-line"></i>
-            </button>
+        <div id="tags" class="flex items-center gap-[10px] px-[60px] pb-[16px] flex-wrap">
+        <button class="border border-[#ccc] rounded-[20px] px-[16px] py-[7px] bg-transparent">landing page</button>
+        <button class="border border-[#ccc] rounded-[20px] px-[16px] py-[7px] bg-transparent">e-commerce</button>
+        <button class="border border-[#ccc] rounded-[20px] px-[16px] py-[7px] bg-transparent">mobile app</button>
+        <button class="border border-[#ccc] rounded-[20px] px-[16px] py-[7px] bg-transparent">logo design </button>
+        <button class="border border-[#ccc] rounded-[20px] px-[16px] py-[7px] bg-transparent">dashboard</button>
+        <button class="border border-[#ccc] rounded-[20px] px-[16px] py-[7px] bg-transparent">icons</button>
+
+    </div>
+
+    <div id="middle" class="flex items-center gap-[24px] border-t border-b border-[#eee] px-[60px] py-[16px] justify-between">
+        <button class="bg-transparent border-none text-[15px] text-[#666] font-medium px-0 py-[4px]">Animation</button>
+        <button class="bg-transparent border-none text-[15px] text-[#666] font-medium px-0 py-[4px]">Branding</button>
+        <button class="bg-transparent border-none text-[15px] text-[#666] font-medium px-0 py-[4px]">Illustration</button>
+        <button class="bg-transparent border-none text-[15px] text-[#666] font-medium px-0 py-[4px]">Mobile</button>
+        <button class="bg-transparent border-none text-[15px] text-[#666] font-medium px-0 py-[4px]">Print</button>
+        <button class="bg-transparent border-none text-[15px] text-[#666] font-medium px-0 py-[4px]">Product Design</button>
+        <button class="bg-transparent border-none text-[15px] text-[#666] font-medium px-0 py-[4px]">Typography</button>
+        <button class="bg-transparent border-none text-[15px] text-[#666] font-medium px-0 py-[4px]">Web Design</button>
+        <span id="last" class="flex items-center gap-[6px] border border-[#ccc] rounded-[20px] px-[16px] py-[7px] text-[14px] cursor-pointer ml-auto">
+        <i class="ri-filter-3-line"></i>Filters
+        </span>
+    </div>
+
+    <!--middle-->
+    <section class="cards-container mt-[60px] grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-[25px] p-[40px]" id="cardsContainer">
+
+    </section>
+
+    <!--footer-->
+    <footer class="border-t border-[#eee] px-[60px] py-[30px] mt-[60px] bg-white">
+        <div class="footer-top flex items-center justify-between mb-[15px]">
+            <img class="h-[30px]" src="https://imgs.search.brave.com/tzqnRkMQpFVWf-c1-1PAf9NfEGmYTLBsnj2I_GlTsz4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9sb2dv/cy13b3JsZC5uZXQv/d3AtY29udGVudC91/cGxvYWRzLzIwMjMv/MDkvRHJpYmJibGUt/TG9nby01MDB4Mjgx/LnBuZw" alt="dribbble logo">
+
+            <nav class="footer-links flex gap-[30px] py-[15px]">
+                <a class="text-[#333] text-[15px] hover:text-[#ea4c89]" href="#">For designers</a>
+                <a class="text-[#333] text-[15px] hover:text-[#ea4c89]" href="#">Hire talent</a>
+                <a class="text-[#333] text-[15px] hover:text-[#ea4c89]" href="#">Inspiration</a>
+                <a class="text-[#333] text-[15px] hover:text-[#ea4c89]" href="#">Advertising</a>
+                <a class="text-[#333] text-[15px] hover:text-[#ea4c89]" href="#">Blog</a>
+                <a class="text-[#333] text-[15px] hover:text-[#ea4c89]" href="#">About</a>
+                <a class="text-[#333] text-[15px] hover:text-[#ea4c89]" href="#">Careers</a>
+                <a class="text-[#333] text-[15px] hover:text-[#ea4c89]" href="#">Support</a>
+            </nav>
+
+            <div class="footer-socials flex gap-[16px] text-[20px] cursor-pointer">
+                <i class="ri-twitter-x-line hover:text-[#ea4c89]"></i>
+                <i class="ri-facebook-fill hover:text-[#ea4c89]"></i>
+                <i class="ri-instagram-line hover:text-[#ea4c89]"></i>
+                <i class="ri-pinterest-line hover:text-[#ea4c89]"></i>
             </div>
-        </section>
-    </div>
-</div>
-    <div class="search-bar">
-        <input type="text" placeholder="What type of design are you interested in?">
-       <div class="search-divider"></div>
-    <div class="search-type">
-        Shots <i class="ri-arrow-down-s-line"></i>
-    </div>
-    <button class="search-btn">
-        <i class="ri-search-line"></i>
-    </button>
-</div>
-
-<div id="search">
-    <span><p>trending searches</p></span>
-    </div>
-
-    <div id="tags">
-    <button>landing page</button>
-    <button>e-commerce</button>
-    <button>mobile app</button>
-    <button>logo design </button>
-    <button>dashboard</button>
-    <button>icons</button>
-
-</div>
-
-<div id="middle">
-    <button>Animation</button>
-    <button>Branding</button>
-    <button>Illustration</button>
-    <button>Mobile</button>
-    <button>Print</button>
-    <button>Product Design</button>
-    <button>Typography</button>
-    <button>Web Design</button>
-    <span id="last">
-    <i class="ri-filter-3-line"></i>Filters
-    </span>
-</div>
-
-<!--middle-->
-<section class="cards-container" id="cardsContainer">
-
-</section>
-
-<!--footer-->
-<footer>
-    <div class="footer-top">
-        <img src="https://imgs.search.brave.com/tzqnRkMQpFVWf-c1-1PAf9NfEGmYTLBsnj2I_GlTsz4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9sb2dv/cy13b3JsZC5uZXQv/d3AtY29udGVudC91/cGxvYWRzLzIwMjMv/MDkvRHJpYmJibGUt/TG9nby01MDB4Mjgx/LnBuZw" alt="dribbble logo">
-
-        <nav class="footer-links">
-            <a href="#">For designers</a>
-            <a href="#">Hire talent</a>
-            <a href="#">Inspiration</a>
-            <a href="#">Advertising</a>
-            <a href="#">Blog</a>
-            <a href="#">About</a>
-            <a href="#">Careers</a>
-            <a href="#">Support</a>
-        </nav>
-
-        <div class="footer-socials">
-            <i class="ri-twitter-x-line"></i>
-            <i class="ri-facebook-fill"></i>
-            <i class="ri-instagram-line"></i>
-            <i class="ri-pinterest-line"></i>
         </div>
-    </div>
 
-    <div class="footer-bottom">
-        <div class="footer-bottom-left">
-            <span>©2025 Dribbble</span>
-            <a href="#">Terms</a>
-            <a href="#">Privacy</a>
-            <a href="#">Cookies</a>
+        <div class="footer-bottom flex justify-between items-center border-t border-[#eee] pt-[20px]">
+            <div class="footer-bottom-left flex gap-[16px] text-[#999] text-[13px]">
+                <span>©2025 Dribbble</span>
+                <a class="text-[#999] hover:text-[#333]" href="#">Terms</a>
+                <a class="text-[#999] hover:text-[#333]" href="#">Privacy</a>
+                <a class="text-[#999] hover:text-[#333]" href="#">Cookies</a>
+            </div>
+            <div class="footer-bottom-right flex gap-[16px]">
+                <a class="text-[#999] text-[13px] hover:text-[#333]" href="#">Jobs</a>
+                <a class="text-[#999] text-[13px] hover:text-[#333]" href="#">Designers</a>
+                <a class="text-[#999] text-[13px] hover:text-[#333]" href="#">Freelancers</a>
+                <a class="text-[#999] text-[13px] hover:text-[#333]" href="#">Tags</a>
+                <a class="text-[#999] text-[13px] hover:text-[#333]" href="#">Places</a>
+                <a class="text-[#999] text-[13px] hover:text-[#333]" href="#">Resources</a>
+            </div>
+            <br>
         </div>
-        <div class="footer-bottom-right">
-            <a href="#">Jobs</a>
-            <a href="#">Designers</a>
-            <a href="#">Freelancers</a>
-            <a href="#">Tags</a>
-            <a href="#">Places</a>
-            <a href="#">Resources</a>
-        </div>
-        <br>
-    </div>
-    <!--<p>Made with great ❤️ and effort by Anushka Bhardwaj✨</p></div>-->
-</footer>
+        <!--<p>Made with great ❤️ and effort by Anushka Bhardwaj✨</p></div>-->
+    </footer>
 
 <script src="script.js"></script>
 </body>

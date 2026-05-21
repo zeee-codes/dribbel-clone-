@@ -5,11 +5,23 @@ document.addEventListener('DOMContentLoaded', function () {
     const pauseIcon = pauseBtn.querySelector('i');
     let current = 0;
     let isPaused = false;
+  const hiddenClasses = ['opacity-0', 'blur-[8px]'];
+  const visibleClasses = ['opacity-100', 'blur-0'];
+
+  function setVideoHidden(index) {
+    videos[index].classList.remove(...visibleClasses);
+    videos[index].classList.add(...hiddenClasses);
+  }
+
+  function setVideoVisible(index) {
+    videos[index].classList.remove(...hiddenClasses);
+    videos[index].classList.add(...visibleClasses);
+  }
 
     function playNext() {
-        videos[current].classList.remove('active');
+      setVideoHidden(current);
         current = (current + 1) % videos.length;
-        videos[current].classList.add('active');
+      setVideoVisible(current);
         videos[current].currentTime = 0;
         videos[current].play();
         creatorName.textContent = videos[current].dataset.creator;
@@ -32,6 +44,14 @@ document.addEventListener('DOMContentLoaded', function () {
             pauseIcon.className = 'ri-play-line';
         }
         isPaused = !isPaused;
+    });
+
+    videos.forEach((video, index) => {
+      if (index === 0) {
+        setVideoVisible(index);
+      } else {
+        setVideoHidden(index);
+      }
     });
 
     videos[0].play();
@@ -63,12 +83,12 @@ function displayCards(){
   
   designs.forEach(design => {
     container.innerHTML += `
-      <div class="card">
-        <img src="${design.img}">
-        <div class="card-info">
-            <h3>${design.title}</h3>
-            <p>by ${design.author}</p>
-            <div class="card-stats">
+      <div class="bg-white rounded-[16px] overflow-hidden shadow-[0_5px_20px_rgba(0,0,0,0.08)] transition duration-300 cursor-pointer hover:-translate-y-[6px]">
+        <img class="w-full h-[220px] object-cover" src="${design.img}">
+        <div class="p-[18px]">
+            <h3 class="m-0 text-[18px]">${design.title}</h3>
+            <p class="text-[#777] mt-[6px] mb-[12px]">by ${design.author}</p>
+            <div class="flex justify-between text-[14px] text-[#555]">
                 <span>❤️ ${design.likes}</span>
                 <span>👁 ${design.views}</span>
             </div>
